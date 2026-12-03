@@ -1,0 +1,23 @@
+name: Early target builds (throwaway)
+on:
+  push:
+    branches: [early-targets]
+permissions: {}
+jobs:
+  build:
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: windows, arch: x86_64 }
+          - { target: windows, arch: i686 }
+          - { target: macos, arch: arm64 }
+    uses: ./.github/workflows/build-browser.yml
+    with:
+      target: ${{ matrix.target }}
+      arch: ${{ matrix.arch }}
+      ref: e575772302f56c46bed69ddbdd71d58af6b0ca6d
+    secrets:
+      toolchain_key: ${{ secrets.CAMOUWOLF_TOOLCHAIN_KEY }}
