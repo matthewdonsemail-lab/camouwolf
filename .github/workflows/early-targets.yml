@@ -11,13 +11,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: windows, arch: x86_64 }
           - { target: windows, arch: i686 }
-          - { target: macos, arch: arm64 }
     uses: ./.github/workflows/build-browser.yml
     with:
       target: ${{ matrix.target }}
       arch: ${{ matrix.arch }}
-      ref: e575772302f56c46bed69ddbdd71d58af6b0ca6d
+      ref: 313f17872fd3ed5b7b230d52c8bb3bf69b13f2b2
     secrets:
       toolchain_key: ${{ secrets.CAMOUWOLF_TOOLCHAIN_KEY }}
