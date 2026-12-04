@@ -1,0 +1,25 @@
+name: Windows build
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: x86_64 or i686
+        default: x86_64
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build-browser.yml
+    permissions:
+      contents: read
+
+    with:
+      target: windows
+      arch: ${{ inputs.arch }}
+      ref: ${{ github.sha }}
+    secrets:
+      toolchain_key: ${{ secrets.CAMOUWOLF_TOOLCHAIN_KEY }}
