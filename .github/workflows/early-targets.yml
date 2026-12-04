@@ -16,6 +16,6 @@ jobs:
     with:
       target: ${{ matrix.target }}
       arch: ${{ matrix.arch }}
-      ref: 313f17872fd3ed5b7b230d52c8bb3bf69b13f2b2
+      ref: 08e32d1d1af1bf67b77966c7a082409a9423d712
     secrets:
       toolchain_key: ${{ secrets.CAMOUWOLF_TOOLCHAIN_KEY }}
